@@ -1,0 +1,8 @@
+name: wdCookingPot
+version: '1.0-SNAPSHOT'
+main: org.example.wudu.wdCookingPot.WdCookingPot
+api-version: '1.21'
+prefix: AlcoegT-Plugin
+authors: [ 爱开发的雾都 ]
+description: sb马赛克催生的玩意
+website: https:\\localhost:8080
