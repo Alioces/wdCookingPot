@@ -1,13 +1,8 @@
 package org.example.wudu.wdCookingPot.utils;
 
-import lombok.Getter;
-import lombok.Setter;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.example.wudu.wdCookingPot.item.CustomItem;
-import org.example.wudu.wdCookingPot.item.FoodItem;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -15,19 +10,19 @@ import java.util.Objects;
 
 public class PluginConfigLoader<T>{
     private static final String PACKAGE = "org.example.wudu.wdCookingPot";
-    private JavaPlugin plugin;
-    private ConfigureLoader<T> configureLoader = new ConfigureLoader();
+    private final JavaPlugin plugin;
+    private final ConfigureLoader<T> configureLoader = new ConfigureLoader<>();
 
 
     public PluginConfigLoader(JavaPlugin plugin) {
         this.plugin = plugin;
     }
 
-    public List<T> LoadJsonDirectoryCreates(String directoryName,Class<? extends T> configClass){
+    public List<T> LoadJsonDirectoryCreates(String directoryName,Class<T> configClass){
         return LoadJsonDirectoryCreates(new File(plugin.getDataFolder(),directoryName),configClass);
     }
 
-    public List<T> LoadJsonDirectoryCreates(File directory,Class<? extends T> configClass){
+    public List<T> LoadJsonDirectoryCreates(File directory,Class<T> configClass){
         if (!directory.exists()) {
             System.out.println("目录不存在 " + directory);
             directory.mkdirs();
@@ -40,6 +35,7 @@ public class PluginConfigLoader<T>{
         }
 
         return Arrays.stream(Objects.requireNonNull(directory.listFiles()))
+                .filter(jsonFile -> !jsonFile.getName().toLowerCase().endsWith(".json"))
                 .map(file -> {
                     configureLoader.setConfigClass((Class<T>) configClass);
                     return configureLoader.loadFromFile(file);

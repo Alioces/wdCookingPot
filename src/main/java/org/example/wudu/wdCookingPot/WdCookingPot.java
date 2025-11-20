@@ -1,10 +1,9 @@
 package org.example.wudu.wdCookingPot;
 
 import org.bukkit.plugin.java.JavaPlugin;
+import org.example.wudu.wdCookingPot.event.CookingPotListener;
 import org.example.wudu.wdCookingPot.item.FoodItem;
-import org.example.wudu.wdCookingPot.item.FoodItemConditions;
 import org.example.wudu.wdCookingPot.recipe.Recipe;
-import org.example.wudu.wdCookingPot.recipe.product.ProductItem;
 import org.example.wudu.wdCookingPot.utils.PluginConfigLoader;
 
 import java.util.List;
@@ -14,6 +13,14 @@ public final class WdCookingPot extends JavaPlugin {
     private List<FoodItem> foodItems;
 
     private List<Recipe> recipes;
+
+    private List<?> recipeExamines;
+
+    @Override
+    public void onLoad() {
+
+    }
+
     @Override
     public void onEnable() {
         // Plugin startup logic
@@ -21,7 +28,9 @@ public final class WdCookingPot extends JavaPlugin {
         PluginConfigLoader<Recipe> recipeLoader = new PluginConfigLoader<>(this);
 
         foodItems = foodItemLoader.LoadJsonDirectoryCreates("food", FoodItem.class);
-        recipes = recipeLoader.LoadJsonDirectoryCreates("recipe", Recipe.class);
+        recipeExamines = recipes = recipeLoader.LoadJsonDirectoryCreates("recipe", Recipe.class);
+
+        getServer().getPluginManager().registerEvents(new CookingPotListener(),this);
     }
 
     @Override

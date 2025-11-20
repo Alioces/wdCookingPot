@@ -14,11 +14,11 @@ import java.util.List;
 public class Recipe {
 
     // 食品项列表，存储集合
-    private List<FoodItem> foodItems;
+    protected List<FoodItem> foodItems;
     // 产品项列表，存储集合
-    private List<ProductItem<FoodItem>> ProductItems;
+    protected List<ProductItem<FoodItem>> productItems;
     // 生产所需的时间，单位为秒
-    private double productTime;
+    protected double productTime;
     // 配方的优先级，数值越大优先级越高
-    private int priority;
+    protected int priority;
 }
