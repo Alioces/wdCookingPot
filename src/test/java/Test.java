@@ -25,7 +25,7 @@ public class Test {
         configureLoader.setConfigClass(FoodItem.class);
         FoodItem test = new FoodItem();
         test.setEggLevel(10);
-        test.setName("培根煎蛋");
+        test.setName("培根煎蛋.json");
         test.setHeal(0);
         test.setVegetableLevel(0);
         test.setMeatLevel(0);
@@ -34,7 +34,7 @@ public class Test {
         test.setMaterial(Material.APPLE);
 
         configureLoader.setConfig(test);
-        configureLoader.saveToFile(new File("培根煎蛋"));
+        configureLoader.saveToFile(new File("培根煎蛋.json"));
     }
     @org.junit.jupiter.api.Test
     void JsonToFile1(){
@@ -60,13 +60,13 @@ public class Test {
     void FileToJson(){
         ConfigureLoader<FoodItem> configureLoader = new ConfigureLoader<>();
         configureLoader.setConfigClass(FoodItem.class);
-        FoodItem foodItem = configureLoader.loadFromFile(new File("培根煎蛋"));
+        FoodItem foodItem = configureLoader.loadFromFile(new File("item/测试.json"));
         System.out.println(foodItem.getMaterial());
     }
     @org.junit.jupiter.api.Test
     void JsonFileToList(){
         PluginConfigLoader<FoodItem> foodItemLoader = new PluginConfigLoader<>(null);
-        List<FoodItem> fooditems = foodItemLoader.LoadJsonDirectoryCreates(new File("item"), FoodItem.class);
+        List<FoodItem> fooditems = foodItemLoader.loadJsonDirectoryCreates(new File("item"), FoodItem.class);
         System.out.println(fooditems);
     }
 }

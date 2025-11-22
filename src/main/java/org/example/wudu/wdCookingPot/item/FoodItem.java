@@ -11,7 +11,6 @@ import org.bukkit.Material;
 @Data
 @AllArgsConstructor
 public class FoodItem extends CustomItem{
-    protected String name;        // 食物名称
     protected double vegetableLevel;   // 蔬菜含量，表示食物中蔬菜成分的比例
     protected double meatLevel;       // 肉类含量，表示食物中肉类成分的比例
     protected double eggLevel;        // 蛋类含量，表示食物中蛋类成分的比例
@@ -23,5 +22,34 @@ public class FoodItem extends CustomItem{
 
     public FoodItem() {
 
+    }
+
+    public FoodItem(String name,double vegetableLevel, double meatLevel, double eggLevel, double monsterLevel, double saturation, double thirst, double heal, int quantity) {
+        super.name = name;
+        this.vegetableLevel = vegetableLevel;
+        this.meatLevel = meatLevel;
+        this.eggLevel = eggLevel;
+        this.monsterLevel = monsterLevel;
+        this.saturation = saturation;
+        this.thirst = thirst;
+        this.heal = heal;
+        this.quantity = quantity;
+    }
+
+    @Override
+    public String toString() {
+        return "FoodItem{" +
+                "vegetableLevel=" + vegetableLevel +
+                ", meatLevel=" + meatLevel +
+                ", eggLevel=" + eggLevel +
+                ", monsterLevel=" + monsterLevel +
+                ", saturation=" + saturation +
+                ", thirst=" + thirst +
+                ", heal=" + heal +
+                ", quantity=" + quantity +
+                ", name='" + name + '\'' +
+                ", material=" + material +
+                ", namespaced=" + namespaced +
+                '}';
     }
 }

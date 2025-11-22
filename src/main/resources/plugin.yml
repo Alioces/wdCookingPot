@@ -6,3 +6,8 @@ prefix: AlcoegT-Plugin
 authors: [ 爱开发的雾都 ]
 description: sb马赛克催生的玩意
 website: https:\\localhost:8080
+
+commands:
+  openCookingPotMenu:
+    description: 打开会员制餐厅菜单
+    usage: /<command>

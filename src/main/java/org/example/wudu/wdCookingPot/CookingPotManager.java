@@ -21,7 +21,7 @@ public class CookingPotManager {
         PluginConfigLoader<FoodItem> foodItemLoader = new PluginConfigLoader<>(plugin);
         PluginConfigLoader<Recipe> recipeLoader = new PluginConfigLoader<>(plugin);
 
-        foodItems = foodItemLoader.LoadJsonDirectoryCreates("food", FoodItem.class);
-        recipeExamines = recipes = recipeLoader.LoadJsonDirectoryCreates("recipe", Recipe.class);
+        foodItems = foodItemLoader.pluginLoadJsonDirectoryCreates("food", FoodItem.class);
+        recipeExamines = recipes = recipeLoader.pluginLoadJsonDirectoryCreates("recipe", Recipe.class);
     }
 }

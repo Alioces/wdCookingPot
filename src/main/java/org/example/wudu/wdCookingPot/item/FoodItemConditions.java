@@ -4,7 +4,6 @@ import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
-@Data
 public class FoodItemConditions extends FoodItem{
 /**
  * 判断当前食物项是否满足指定食物项的条件

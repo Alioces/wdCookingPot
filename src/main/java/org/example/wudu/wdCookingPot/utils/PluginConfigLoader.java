@@ -18,11 +18,15 @@ public class PluginConfigLoader<T>{
         this.plugin = plugin;
     }
 
-    public List<T> LoadJsonDirectoryCreates(String directoryName,Class<T> configClass){
-        return LoadJsonDirectoryCreates(new File(plugin.getDataFolder(),directoryName),configClass);
+    public List<T> pluginLoadJsonDirectoryCreates(String directoryName,Class<T> configClass){
+        File pluginFile = new File(plugin.getDataFolder(),directoryName);
+
+        plugin.getLogger().info(Arrays.toString(pluginFile.listFiles()));
+
+        return loadJsonDirectoryCreates(pluginFile,configClass);
     }
 
-    public List<T> LoadJsonDirectoryCreates(File directory,Class<T> configClass){
+    public List<T> loadJsonDirectoryCreates(File directory,Class<T> configClass){
         if (!directory.exists()) {
             System.out.println("目录不存在 " + directory);
             directory.mkdirs();
@@ -35,9 +39,9 @@ public class PluginConfigLoader<T>{
         }
 
         return Arrays.stream(Objects.requireNonNull(directory.listFiles()))
-                .filter(jsonFile -> !jsonFile.getName().toLowerCase().endsWith(".json"))
+                .filter(jsonFile -> jsonFile.getName().toLowerCase().endsWith(".json"))
                 .map(file -> {
-                    configureLoader.setConfigClass((Class<T>) configClass);
+                    configureLoader.setConfigClass(configClass);
                     return configureLoader.loadFromFile(file);
                 })
                 .toList();
