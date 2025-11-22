@@ -1,0 +1,11 @@
+{
+	"eggLevel":10.0,
+	"heal":0.0,
+	"material":"apple",
+	"meatLevel":0.0,
+	"monsterLevel":0.0,
+	"name":"培根煎蛋",
+	"saturation":10.0,
+	"thirst":0.0,
+	"vegetableLevel":0.0
+}

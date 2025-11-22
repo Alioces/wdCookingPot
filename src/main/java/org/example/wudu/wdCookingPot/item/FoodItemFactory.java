@@ -7,14 +7,15 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.example.wudu.wdCookingPot.CookingPotManager;
 
 import java.util.Arrays;
 
 public class FoodItemFactory {
 
-    public static JavaPlugin plugin;
+    public static CookingPotManager manager;
     public static ItemStack createFoodItem(FoodItem foodItem){
-        plugin.getLogger().info(foodItem.name + ":" +String.valueOf(foodItem.getMaterial()));
+        manager.getPlugin().getLogger().info(foodItem.name + ":" + foodItem.getMaterial());
         ItemStack customItem = new ItemStack(foodItem.getMaterial());
         ItemMeta meta = customItem.getItemMeta();
 
@@ -32,7 +33,8 @@ public class FoodItemFactory {
         );
 
         PersistentDataContainer pdc = meta.getPersistentDataContainer();
-        pdc.set(new NamespacedKey(plugin, FoodItem.class.getName()), PersistentDataType.STRING, foodItem.name);
+        pdc.set(manager.getNamespacedKeyMap().get("FoodItem"), PersistentDataType.STRING, foodItem.name);
+        pdc.set(manager.getNamespacedKeyMap().get("FoodItem_Id"),PersistentDataType.INTEGER, foodItem.id);
 
         customItem.setItemMeta(meta);
 

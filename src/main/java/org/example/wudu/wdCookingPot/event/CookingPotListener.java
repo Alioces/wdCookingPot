@@ -6,8 +6,28 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataContainer;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.example.wudu.wdCookingPot.CookingPotManager;
+import org.example.wudu.wdCookingPot.item.FoodItem;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 public class CookingPotListener implements Listener {
+
+    private final CookingPotManager cookingPotManager;
+
+    private final JavaPlugin plugin;
+
+    public CookingPotListener(CookingPotManager cookingPotManager) {
+        this.cookingPotManager = cookingPotManager;
+        this.plugin = cookingPotManager.getPlugin();
+    }
+
     @EventHandler
     public void onPlayerCooking(InventoryClickEvent event){
         if (!(event.getWhoClicked() instanceof Player)) {
@@ -23,18 +43,19 @@ public class CookingPotListener implements Listener {
             return; // 如果不是烹饪锅界面，忽略
         }
 
-        // 获取烹饪锅中的四个格子中的物品
-        ItemStack item1 = inv.getItem(0);
-        ItemStack item2 = inv.getItem(1);
-        ItemStack item3 = inv.getItem(2);
-        ItemStack item4 = inv.getItem(3);
-
-        // 判断是否所有格子都已放入食材
-        if (item1 == null || item2 == null || item3 == null || item4 == null) {
-            player.sendMessage("请将食材放入所有烹饪锅的格子！");
-            return;
-        }
+        // 获取烹饪锅中的物品
+        List<ItemStack> itemStacks = List.of(inv.getStorageContents());
+        List<FoodItem> foodItems = itemStacks.stream()
+                .filter(itemStack -> getFoodItemId(itemStack) != null)
+                .map(itemStack -> cookingPotManager.getFoodMap().get(getFoodItemId(itemStack)))
+                .toList();
 
 
+    }
+
+    @Nullable
+    private Integer getFoodItemId(ItemStack itemStack) {
+        PersistentDataContainer pdc = itemStack.getItemMeta().getPersistentDataContainer();
+        return pdc.get(cookingPotManager.getNamespacedKeyMap().get("FoodItem_Id"), PersistentDataType.INTEGER);
     }
 }

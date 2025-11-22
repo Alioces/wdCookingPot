@@ -11,3 +11,6 @@ commands:
   openCookingPotMenu:
     description: 打开会员制餐厅菜单
     usage: /<command>
+  openCookingPot:
+    description: 打开烹饪锅
+    usage: /<command>
