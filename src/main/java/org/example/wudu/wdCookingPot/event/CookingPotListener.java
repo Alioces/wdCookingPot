@@ -11,6 +11,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.example.wudu.wdCookingPot.CookingPotManager;
 import org.example.wudu.wdCookingPot.item.food.FoodItem;
+import org.example.wudu.wdCookingPot.item.food.FoodManager;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
@@ -24,6 +25,8 @@ public class CookingPotListener implements Listener {
 
     private final CookingPotManager cookingPotManager; // 烹饪锅管理器，用于管理烹饪锅相关功能
 
+    private final FoodManager foodManager;
+
     private final JavaPlugin plugin; // Java插件实例，用于访问插件功能
 
     /**
@@ -33,6 +36,7 @@ public class CookingPotListener implements Listener {
     public CookingPotListener(CookingPotManager cookingPotManager) {
         this.cookingPotManager = cookingPotManager;
         this.plugin = cookingPotManager.getPlugin();
+        this.foodManager = cookingPotManager.getFoodManager();
     }
 
     /**
@@ -72,7 +76,7 @@ public class CookingPotListener implements Listener {
         // 获得烹饪锅中的真正的食物
         List<FoodItem> foodItems = itemStacks.stream()
                 .filter(itemStack -> getFoodItemId(itemStack) != null)
-                .map(itemStack -> cookingPotManager.getFoodMap().get(getFoodItemId(itemStack)))
+                .map(itemStack -> foodManager.getFoodMap().get(getFoodItemId(itemStack)))
                 .toList();
         plugin.getLogger().info(foodItems.toString());
 

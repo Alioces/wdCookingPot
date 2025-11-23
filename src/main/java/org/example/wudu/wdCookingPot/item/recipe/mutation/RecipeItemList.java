@@ -1,15 +1,18 @@
 package org.example.wudu.wdCookingPot.item.recipe.mutation;
 
+import com.alibaba.fastjson2.annotation.JSONType;
 import lombok.Data;
 import org.example.wudu.wdCookingPot.item.food.FoodItem;
 import org.example.wudu.wdCookingPot.item.food.FoodItemConditions;
 import org.example.wudu.wdCookingPot.item.recipe.Recipe;
-import org.example.wudu.wdCookingPot.item.recipe.RecipeExamine;
+import org.example.wudu.wdCookingPot.item.recipe.RecipeCondition;
+import org.example.wudu.wdCookingPot.item.recipe.RecipeType;
 
 import java.util.List;
 @Data
-public class RecipeItemList extends Recipe implements RecipeExamine {
+public class RecipeItemList extends Recipe implements RecipeCondition {
     protected List<FoodItem> foodItems;
+    protected RecipeType type;
 
     /**
      * 判断给定的食物列表是否能够制作成食谱

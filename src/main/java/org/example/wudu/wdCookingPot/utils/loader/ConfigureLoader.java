@@ -1,6 +1,7 @@
-package org.example.wudu.wdCookingPot.utils;
+package org.example.wudu.wdCookingPot.utils.loader;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.parser.ParserConfig;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 
 import lombok.Data;
@@ -24,7 +25,24 @@ public class ConfigureLoader<T> {
     // 配置对象实例
     private T config;
 
+    private ConfigLoader loader;
+
+/**
+ * ConfigureLoader类的构造函数
+ * 初始化一个空的加载器函数
+ */
     public ConfigureLoader() {
+    // 使用lambda表达式创建一个空的加载器函数
+        loader = (config) -> {};
+    }
+
+/**
+ * 构造函数，用于初始化ConfigureLoader实例
+ * @param loader 配置加载器，用于加载配置信息
+ */
+    public ConfigureLoader(ConfigLoader loader) {
+    // 将传入的配置加载器赋值给类的成员变量
+        this.loader = loader;
     }
 
     /**
@@ -33,8 +51,11 @@ public class ConfigureLoader<T> {
      * @return 配置对象
      */
     public T loadFromString(String jsonString) {
+        // 使用ParserConfig来注册反序列化器
+        ParserConfig parserConfig = ParserConfig.getGlobalInstance();
+        loader.initLoader(parserConfig); // 确保反序列化器被注册
         // 使用FastJSON将JSON字符串解析为配置对象
-        this.config = JSON.parseObject(jsonString, configClass);
+        this.config = JSON.parseObject(jsonString, configClass, parserConfig);
         return config;
     }
 
@@ -52,7 +73,6 @@ public class ConfigureLoader<T> {
         } catch (IOException e) {
             throw new RuntimeException("未能将配置从文件中读取: " + jsonFile, e);
         }
-
         return this.loadFromString(json);  // 调用loadFromString方法处理JSON字符串并返回配置对象
     }
 
@@ -67,7 +87,6 @@ public class ConfigureLoader<T> {
         }
 
         try(FileWriter fileWriter = new FileWriter(jsonFile)) {
-
             // 将配置对象转换为格式化的JSON字符串
             String jsonContent = JSON.toJSONString(config, SerializerFeature.PrettyFormat);
 

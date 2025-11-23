@@ -1,7 +1,11 @@
 package org.example.wudu.wdCookingPot.item.recipe;
 
+import com.alibaba.fastjson2.annotation.JSONField;
+import com.alibaba.fastjson2.annotation.JSONType;
 import lombok.Data;
 import org.example.wudu.wdCookingPot.item.food.FoodItem;
+import org.example.wudu.wdCookingPot.item.recipe.mutation.RecipeItemList;
+import org.example.wudu.wdCookingPot.item.recipe.mutation.RecipeItemSum;
 import org.example.wudu.wdCookingPot.item.recipe.product.ProductItem;
 
 import java.util.List;
@@ -10,10 +14,10 @@ import java.util.List;
  * 表示一个配方类，用于存储食品项和产品项的集合
  */
 @Data
+
 public class Recipe {
-    protected RecipeType type;
-
-
+    @JSONField(deserializeUsing = RecipeConditionDeserializer.class)
+    protected RecipeCondition foodCondition;
     // 产品项列表，存储集合
     protected List<ProductItem<FoodItem>> productItems;
     // 生产所需的时间，单位为秒
@@ -35,5 +39,16 @@ public class Recipe {
                 .map(ProductItem::getSucceedItem)
                 // 将流转换为List集合
                 .toList();
+    }
+
+    @Override
+    public String toString() {
+        return "Recipe{" +
+                foodCondition.toString() +
+                ", foodCondition=" + foodCondition +
+                ", productItems=" + productItems +
+                ", productTime=" + productTime +
+                ", priority=" + priority +
+                '}';
     }
 }

@@ -1,4 +1,4 @@
-package org.example.wudu.wdCookingPot.utils;
+package org.example.wudu.wdCookingPot.utils.loader;
 
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -18,8 +18,7 @@ public class PluginConfigLoader<T>{
     // JavaPlugin实例，用于访问插件相关功能
     private final JavaPlugin plugin;
     // 配置加载器实例，用于实际加载配置文件
-    private final ConfigureLoader<T> configureLoader = new ConfigureLoader<>();
-
+    private final ConfigureLoader<T> configureLoader;
 
     /**
      * 构造函数，初始化PluginConfigLoader
@@ -27,6 +26,19 @@ public class PluginConfigLoader<T>{
      */
     public PluginConfigLoader(JavaPlugin plugin) {
         this.plugin = plugin;
+        this.configureLoader = new ConfigureLoader<>();
+    }
+
+/**
+ * 插件配置加载器构造函数
+ * @param plugin Java插件实例，用于获取插件相关信息
+ * @param configureLoader 配置加载器实例，用于加载配置文件
+ */
+    public PluginConfigLoader(JavaPlugin plugin, ConfigureLoader<T> configureLoader) {
+    // 将传入的插件实例保存到类成员变量中
+        this.plugin = plugin;
+    // 将传入的配置加载器保存到类成员变量中
+        this.configureLoader = configureLoader;
     }
 
     /**
@@ -43,7 +55,7 @@ public class PluginConfigLoader<T>{
         plugin.getLogger().info(Arrays.toString(pluginFile.listFiles()));
 
         // 调用实际加载方法
-        return loadJsonDirectoryCreates(pluginFile,configClass);
+        return loadJsonDirectoryCreates(pluginFile, configClass);
     }
 
     /**

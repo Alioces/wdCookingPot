@@ -8,6 +8,7 @@ import org.example.wudu.wdCookingPot.event.CookingPotListener;
 import org.example.wudu.wdCookingPot.item.CustomItemFactory;
 import org.example.wudu.wdCookingPot.item.food.FoodItem;
 import org.example.wudu.wdCookingPot.item.food.FoodItemFactory;
+import org.example.wudu.wdCookingPot.item.food.FoodManager;
 import org.example.wudu.wdCookingPot.item.recipe.Recipe;
 
 import java.util.List;
@@ -42,21 +43,19 @@ public final class WdCookingPot extends JavaPlugin {
         // Plugin startup logic
         // 创建烹饪锅管理器实例
         CookingPotManager cookingPotManager = new CookingPotManager(this);
+        FoodManager foodManager = cookingPotManager.getFoodManager();
         // 获取并设置食物项目列表
-        foodItems = cookingPotManager.getFoodItems();
+        foodItems = foodManager.getFoodItems();
         // 获取并设置食谱列表
-        recipes = cookingPotManager.getRecipes();
+        recipes = foodManager.getRecipes();
 
         // 注册烹饪锅事件监听器
         getServer().getPluginManager().registerEvents(new CookingPotListener(cookingPotManager),this);
-        // 设置食物项目工厂的管理器实例
-        FoodItemFactory.manager = cookingPotManager;
-        CustomItemFactory.manager = cookingPotManager;
 
         // 输出插件加载成功的日志
         getLogger().info("烹饪锅加载成功");
         // 输出食物项目列表的日志
-        getLogger().info(cookingPotManager.getFoodMap().toString());
+        getLogger().info(foodManager.getFoodMap().toString());
         // 输出食谱列表的日志
         getLogger().info(recipes.toString());
     }

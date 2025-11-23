@@ -1,0 +1,36 @@
+{
+	"foodCondition":
+		{
+			"type":"sum",
+			"eggLevel":1.0,
+			"meatLevel":1.5,
+			"monsterLevel":-1.0,
+			"name":["猪肉","鸡蛋"],
+			"vegetableLevel":-0.1,
+			"waterLevel":-0.1
+		},
+	"priority":1,
+	"productItems":[
+		{
+			"succeedItem":{
+				"eggLevel":1.0,
+				"heal":4.0,
+				"hunger":5.0,
+				"meatLevel":1.5,
+				"monsterLevel":-1.0,
+				"name":"培根煎蛋",
+				"quantity":1,
+				"saturation":12.0,
+				"thirst":0.0,
+				"vegetableLevel":0.0,
+				"waterLevel":0.0
+			},
+			"succeedProbability":{
+				"maxLimit":100.0,
+				"minLimit":0.0,
+				"succeed":true
+			}
+		}
+	],
+	"productTime":4.0
+}
