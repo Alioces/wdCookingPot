@@ -1,8 +1,8 @@
 import org.bukkit.Material;
-import org.example.wudu.wdCookingPot.item.FoodItem;
-import org.example.wudu.wdCookingPot.recipe.Recipe;
-import org.example.wudu.wdCookingPot.recipe.product.Probability;
-import org.example.wudu.wdCookingPot.recipe.product.ProductItem;
+import org.example.wudu.wdCookingPot.item.food.FoodItem;
+import org.example.wudu.wdCookingPot.item.recipe.Recipe;
+import org.example.wudu.wdCookingPot.item.recipe.product.Probability;
+import org.example.wudu.wdCookingPot.item.recipe.product.ProductItem;
 import org.example.wudu.wdCookingPot.utils.ConfigureLoader;
 import org.example.wudu.wdCookingPot.utils.PluginConfigLoader;
 

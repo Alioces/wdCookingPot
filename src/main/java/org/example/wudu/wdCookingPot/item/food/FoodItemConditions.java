@@ -1,9 +1,8 @@
-package org.example.wudu.wdCookingPot.item;
+package org.example.wudu.wdCookingPot.item.food;
 
-import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
-
+/**
+ * FoodItemConditions类继承自FoodItem类，用于判断食物项是否满足特定条件
+ */
 public class FoodItemConditions extends FoodItem{
 /**
  * 判断当前食物项是否满足指定食物项的条件

@@ -1,8 +1,8 @@
-package org.example.wudu.wdCookingPot.item;
+package org.example.wudu.wdCookingPot.item.food;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import org.bukkit.Material;
+import org.example.wudu.wdCookingPot.item.CustomItem;
 
 /**
  * FoodItem类，继承自CustomItem类，表示食物物品
@@ -10,11 +10,12 @@ import org.bukkit.Material;
  */
 @Data
 @AllArgsConstructor
-public class FoodItem extends CustomItem{
+public class FoodItem extends CustomItem {
     protected double vegetableLevel;   // 蔬菜含量，表示食物中蔬菜成分的比例
     protected double meatLevel;       // 肉类含量，表示食物中肉类成分的比例
     protected double eggLevel;        // 蛋类含量，表示食物中蛋类成分的比例
     protected double monsterLevel;    // 怪物材料含量，表示食物中怪物材料成分的比例
+    protected double waterLevel;    // 水分含量，表示食物中水成分的比例
     protected double saturation;      // 饱食度，表示食物能提供的饱腹感程度
     protected double thirst;          // 解渴度，表示食物能缓解口渴的程度
     protected double heal;            // 回复量，表示食物能恢复的生命值
@@ -39,6 +40,7 @@ public class FoodItem extends CustomItem{
     @Override
     public String toString() {
         return "FoodItem{" +
+                super.toString() +
                 "vegetableLevel=" + vegetableLevel +
                 ", meatLevel=" + meatLevel +
                 ", eggLevel=" + eggLevel +

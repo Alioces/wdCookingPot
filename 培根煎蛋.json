@@ -1,6 +1,7 @@
 {
 	"eggLevel":10.0,
 	"heal":0.0,
+	"id":0,
 	"material":"APPLE",
 	"meatLevel":0.0,
 	"monsterLevel":0.0,
