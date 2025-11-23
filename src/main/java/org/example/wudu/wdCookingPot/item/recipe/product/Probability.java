@@ -1,4 +1,4 @@
-package org.example.wudu.wdCookingPot.recipe.product;
+package org.example.wudu.wdCookingPot.item.recipe.product;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
