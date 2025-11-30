@@ -1,5 +1,6 @@
 package org.example.wudu.wdCookingPot.item.recipe.mutation;
 
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.alibaba.fastjson2.annotation.JSONType;
 import lombok.Data;
 import org.example.wudu.wdCookingPot.item.food.FoodItem;
@@ -8,10 +9,11 @@ import org.example.wudu.wdCookingPot.item.recipe.Recipe;
 import org.example.wudu.wdCookingPot.item.recipe.RecipeCondition;
 import org.example.wudu.wdCookingPot.item.recipe.RecipeType;
 
+import java.util.ArrayList;
 import java.util.List;
 @Data
 public class RecipeItemList extends Recipe implements RecipeCondition {
-    protected List<FoodItem> foodItems;
+    protected List<FoodItem> foodItems = new ArrayList<>();
     protected RecipeType type;
 
     /**
@@ -30,6 +32,17 @@ public class RecipeItemList extends Recipe implements RecipeCondition {
         }
         // 比较满足条件的食物数量是否与食谱所需食物总数相等
         return satisfySize == foodItems.size();
+    }
+
+    /**
+     * 获取食物数量或状态的方法
+     * 该方法用于返回食物的数量或相关状态信息
+     *
+     * @return 返回要求食物条件的数量，具体类型取决于实现
+     */
+    @Override
+    public int getFoodConditionAmount() {
+        return foodItems.size();
     }
 
     /**

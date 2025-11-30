@@ -19,6 +19,7 @@ public class FoodItemConditions extends FoodItem{
         return absoluteComparison(super.vegetableLevel,foodItem.getVegetableLevel()) &&
                 absoluteComparison(super.meatLevel,foodItem.getMeatLevel()) &&
                 absoluteComparison(super.eggLevel,foodItem.getEggLevel()) &&
+                absoluteComparison(super.waterLevel,foodItem.getWaterLevel()) &&
                 absoluteComparison(super.monsterLevel,foodItem.getMonsterLevel());
     }
 
@@ -28,7 +29,7 @@ public class FoodItemConditions extends FoodItem{
  * @param v 需要比较的值
  * @return 如果absV为正数，判断v是否大于等于absV；如果absV为负数，判断v是否小于等于-absV
  */
-    private boolean absoluteComparison(double absV,double v){
+    public static boolean absoluteComparison(double absV,double v){
         return absV >= 0 ? v >= absV : -absV >= v;  // 使用三元运算符进行条件判断
     }
 }

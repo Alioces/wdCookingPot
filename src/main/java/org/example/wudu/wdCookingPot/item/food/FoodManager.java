@@ -39,10 +39,7 @@ public class FoodManager {
         this.plugin = plugin;
         // 创建食物和食谱的配置加载器
         PluginConfigLoader<FoodItem> foodItemLoader = new PluginConfigLoader<>(plugin);
-        PluginConfigLoader<Recipe> recipeLoader = new PluginConfigLoader<>(plugin,new ConfigureLoader<>((config) -> {
-            // 在应用初始化时注册
-            config.putDeserializer(RecipeCondition.class, new RecipeConditionDeserializer());
-        }));
+        PluginConfigLoader<Recipe> recipeLoader = new PluginConfigLoader<>(plugin);
 
         // 从JSON目录加载食物数据，并设置ID
         AtomicInteger index = new AtomicInteger(0);

@@ -8,6 +8,7 @@ import org.example.wudu.wdCookingPot.item.recipe.mutation.RecipeItemList;
 import org.example.wudu.wdCookingPot.item.recipe.mutation.RecipeItemSum;
 import org.example.wudu.wdCookingPot.item.recipe.product.ProductItem;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -19,10 +20,12 @@ public class Recipe {
     @JSONField(deserializeUsing = RecipeConditionDeserializer.class)
     protected RecipeCondition foodCondition;
     // 产品项列表，存储集合
-    protected List<ProductItem<FoodItem>> productItems;
+    protected List<ProductItem<FoodItem>> productItems = new ArrayList<>();
     // 生产所需的时间，单位为秒
+    @JSONField(defaultValue = "0")
     protected double productTime;
     // 配方的优先级，数值越大优先级越高
+    @JSONField(defaultValue = "0")
     protected int priority;
 
     /**
@@ -44,7 +47,7 @@ public class Recipe {
     @Override
     public String toString() {
         return "Recipe{" +
-                foodCondition.toString() +
+                foodCondition +
                 ", foodCondition=" + foodCondition +
                 ", productItems=" + productItems +
                 ", productTime=" + productTime +

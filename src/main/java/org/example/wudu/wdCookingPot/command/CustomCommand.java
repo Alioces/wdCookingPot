@@ -2,11 +2,8 @@ package org.example.wudu.wdCookingPot.command;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.persistence.PersistentDataContainer;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.example.wudu.wdCookingPot.Function.ItemMetaInit;
 import org.example.wudu.wdCookingPot.item.CustomItem;
@@ -33,7 +30,7 @@ public class CustomCommand {
                             "§6§l会员制餐厅 §7- 选择你的食物" // 库存标题
                     ),gui -> {
                         for (int i = 0; i < foodItems.size(); i++) {
-                            gui.setItem(i, FoodItemFactory.createFoodItem(foodItems.get(i)));
+                            gui.setItem(i, FoodItemFactory.createFoodItemStack(foodItems.get(i)));
                         }
                     });
 
@@ -57,7 +54,9 @@ public class CustomCommand {
                 // 设置物品的描述信息（Lore），包含各种营养指数
                 meta.lore(
                         Arrays.asList(
-                                Component.newline().content("§7点击制作你的料理")
+                                Component.newline().content("§7点击制作你的料理"),
+                                Component.newline().content("§4§l§k1§r注意：任何不是食物的物品将会被清除§k1§r"),
+                                Component.newline().content("§4§l§k1§r     也许你可以拿这个当一个垃圾桶？§k1§r")
                         )
                 );
 
@@ -69,7 +68,7 @@ public class CustomCommand {
                             player, // 持有者
                             27,     // 大小，9的倍数，最多54
                             "烹饪锅"
-                    ),gui -> {
+                    ), gui -> {
                         gui.setItem(26, CustomItemFactory.createFoodItem(button, init));
                     });
 

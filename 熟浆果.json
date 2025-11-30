@@ -1,0 +1,24 @@
+{
+	"foodCondition": {
+		"type": "SAME",
+		"foodItems": [
+			{
+				"name": "浆果"
+			}
+		]
+	},
+	"priority": 0,
+	"productItems": [
+		{
+			"succeedItem": {
+				"name": "熟浆果"
+			},
+			"succeedProbability": {
+				"maxLimit": 100.0,
+				"minLimit": 0.0,
+				"succeed": true
+			}
+		}
+	],
+	"productTime": 0.0
+}
