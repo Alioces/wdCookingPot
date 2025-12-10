@@ -45,7 +45,7 @@ public class RecipeItemSum implements RecipeCondition {
     @Override
     public boolean isMadeRecipe(List<FoodItem> foodItems) {
         // 检查食物数量是否符合要求
-        if (foodItems.size() != amount){
+        if (foodItems.size() != getFoodConditionAmount()){
             return false;
         }
 

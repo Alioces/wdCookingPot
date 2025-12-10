@@ -28,6 +28,8 @@ public class FoodManager {
      */
     private final HashMap<Integer,FoodItem> foodMap = new HashMap<>();
 
+    private final HashMap<String,Integer> foodNameToIdMap = new HashMap<>();
+
     /**
      * 食谱列表，存储所有可用的食谱数据
      */
@@ -44,15 +46,18 @@ public class FoodManager {
         // 从JSON目录加载食物数据，并设置ID
         AtomicInteger index = new AtomicInteger(0);
         foodItems = foodItemLoader.pluginLoadJsonDirectoryCreates("food", FoodItem.class).stream()
-                .peek(foodItem -> foodItem.setId(index.incrementAndGet()))
+                .peek(foodItem -> {
+                    foodItem.setId(index.incrementAndGet());
+                })
                 .sorted(Comparator.comparingInt(CustomItem::getId))
                 .toList();
 
         plugin.getLogger().info(foodItems.toString());
 
-        // 将食物项存入以ID为键的映射中，便于快速查找
+        // 将食物项存入映射中，便于快速查找
         foodItems.forEach(foodItem -> {
-            foodMap.put(foodItem.getId(),foodItem);
+            foodMap.put(foodItem.getId(), foodItem);
+            foodNameToIdMap.put(foodItem.getName(),foodItem.getId());
         });
 
         recipes = recipeLoader.pluginLoadJsonDirectoryCreates("recipe", Recipe.class).stream()

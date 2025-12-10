@@ -31,7 +31,7 @@ public class RecipeItemList extends Recipe implements RecipeCondition {
             satisfySize += isMade(foodItem);
         }
         // 比较满足条件的食物数量是否与食谱所需食物总数相等
-        return satisfySize == foodItems.size();
+        return satisfySize == getFoodConditionAmount();
     }
 
     /**
@@ -55,7 +55,7 @@ public class RecipeItemList extends Recipe implements RecipeCondition {
         // 遍历所有食品项条件
         for(FoodItem foodItemC : foodItems){
             // 将食品项强制转换为食品项条件类型
-            FoodItemConditions conditions = (FoodItemConditions) foodItemC;
+            FoodItemConditions conditions = new FoodItemConditions(foodItem);
             // 检查当前食品项条件是否满足给定的食品项
             if (conditions.isSatisfy(foodItem)){
                 isMade = 1; // 如果满足条件，将isMade设置为1

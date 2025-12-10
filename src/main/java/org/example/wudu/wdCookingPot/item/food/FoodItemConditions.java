@@ -4,7 +4,11 @@ package org.example.wudu.wdCookingPot.item.food;
  * FoodItemConditions类继承自FoodItem类，用于判断食物项是否满足特定条件
  */
 public class FoodItemConditions extends FoodItem{
-/**
+    public FoodItemConditions(FoodItem foodItem) {
+        super(foodItem);
+    }
+
+    /**
  * 判断当前食物项是否满足指定食物项的条件
  * @param foodItem 需要比较的食物项对象
  * @return 如果满足条件返回true，否则返回false

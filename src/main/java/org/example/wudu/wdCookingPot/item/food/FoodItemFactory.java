@@ -55,7 +55,6 @@ public class FoodItemFactory {
         pdc.set(manager.getNamespacedKeyMap().get("FoodItem"), PersistentDataType.STRING, foodItem.getName());
         // 存储食物ID到持久化数据容器，使用自定义的命名空间键
         pdc.set(manager.getNamespacedKeyMap().get("FoodItemId"),PersistentDataType.INTEGER, foodItem.getId());
-
         // 设置修改后的元数据到物品堆栈
         customItem.setItemMeta(meta);
 

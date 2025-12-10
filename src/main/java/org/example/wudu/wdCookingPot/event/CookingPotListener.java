@@ -152,7 +152,11 @@ public class CookingPotListener implements Listener {
         List<FoodItem> reF = new ArrayList<>(foodItems);
         // 记录日志：缩减物品的情况
         plugin.getLogger().info("丢给玩家的物品-1："+ foodItems);
-        reF.addAll(recipe.makeFood());
+        reF.addAll(
+                recipe.makeFood().stream()
+                        .map(foodItem -> foodManager.getFoodMap().get(foodManager.getFoodNameToIdMap().get(foodItem.getName())))
+                        .toList()
+        );
 
         // 记录日志：输出给予玩家的物品列表
         plugin.getLogger().info("丢给玩家的物品："+ reF);
